@@ -38,7 +38,6 @@ function detenerCamara() {
   }
 
   visor.srcObject = null;
-  visorContenedor.classList.remove('activa');
   visorContenedor.classList.remove('frontal');
 }
 
@@ -117,8 +116,8 @@ function iniciarCamara(modo) {
 
   // El botón siempre ofrece la lente contraria a la actual.
   btnAlternar.textContent = modo === 'environment'
-    ? 'Usar cámara frontal'
-    : 'Usar cámara trasera';
+    ? 'Cámara frontal'
+    : 'Cámara trasera';
 
   // B5. Solo video y facingMode elige la lente.
   navigator.mediaDevices.getUserMedia({
@@ -128,7 +127,6 @@ function iniciarCamara(modo) {
     .then(function (stream) {
       streamActual = stream;
       visor.srcObject = stream;
-      visorContenedor.classList.add('activa');
       visorContenedor.classList.toggle('frontal', modo === 'user');
 
       mostrarEstado('Cámara activa (' +

@@ -4,8 +4,8 @@
 // sw.js — C: cache del shell para abrir sin internet
 // ============================================================
 
-// Si cambias archivos, sube la versión (v3, v4...) para renovar el cache.
-const CACHE = 'pwa-camara-instalable-v2';
+// Si cambias archivos, sube la versión (v4, v5...) para renovar el cache.
+const CACHE = 'pwa-camara-instalable-v3';
 
 // C1. Archivos mínimos para abrir la app sin red.
 const ARCHIVOS = [

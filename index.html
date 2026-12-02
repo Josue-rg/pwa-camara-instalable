@@ -41,6 +41,8 @@
         <h2 id="titulo-camara">Cámara</h2>
       </div>
 
+      <p id="estado" class="estado">Cámara apagada.</p>
+
       <div id="visor-contenedor" class="visor-contenedor">
         <video id="visor-camara" autoplay playsinline muted></video>
       </div>
@@ -60,7 +62,8 @@
       <div id="aviso-permiso" class="aviso" role="dialog" aria-modal="false" aria-labelledby="titulo-aviso" hidden>
         <h3 id="titulo-aviso">Antes de encender la cámara</h3>
         <p>
-          Esta aplicación requiere acceso a tu cámara.
+          Esta aplicación requiere acceso a tu cámara únicamente para mostrar una vista previa local en pantalla.
+          Ninguna imagen se envía a servidores externos.
         </p>
         <p class="texto-suave">
           Se encenderá la cámara <strong id="lente-solicitado">trasera</strong>.
