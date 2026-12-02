@@ -173,7 +173,6 @@ En el `.then()`:
 
 - guarda el stream en `streamActual`,
 - lo conecta al video con `visor.srcObject = stream`,
-- si es frontal, agrega la clase `frontal` (efecto espejo),
 - actualiza el mensaje de estado,
 - habilita los botones «Alternar» y «Apagar».
 
@@ -195,8 +194,7 @@ En el `.catch()`:
 - `NotFoundError`: no existe esa lente.
 - cualquier otro: se muestra `error.message`.
 
-Además, se vuelven a habilitar «Solicitar acceso» y «Alternar» para reintentar o
-probar la otra lente.
+Además, se vuelve a habilitar «Solicitar acceso» para reintentar.
 
 **Para defender:** la práctica pide diferenciar `NotAllowedError` y
 `NotFoundError`. Por eso solo esos dos tienen mensaje propio.
@@ -221,8 +219,7 @@ El botón llama a `detenerCamara()`:
 2. Ejecuta `track.stop()` en cada uno: eso libera el sensor y apaga el
    indicador de la cámara.
 3. Pone `visor.srcObject = null`.
-4. Quita la clase `frontal`.
-5. Actualiza el estado y deja solo «Solicitar acceso» habilitado.
+4. Actualiza el estado y deja solo «Solicitar acceso» habilitado.
 
 **Para defender:** `srcObject = null` solo desconecta el video; **no apaga la
 cámara**. Lo que apaga el hardware es `track.stop()`.
@@ -233,7 +230,7 @@ cámara**. Lo que apaga el hardware es `track.stop()`.
 
 ### C1. `install`
 
-Abre el cache `pwa-camara-instalable-v3` y guarda con `cache.addAll()`:
+Abre el cache `pwa-camara-instalable-v4` y guarda con `cache.addAll()`:
 
 - `./`
 - `./index.html`
@@ -243,25 +240,20 @@ Abre el cache `pwa-camara-instalable-v3` y guarda con `cache.addAll()`:
 - `./icons/icon-192.png`
 - `./icons/icon-512.png`
 
-Al terminar, `self.skipWaiting()` activa el SW de inmediato.
+En una instalación nueva, el SW se activa solo. Cuando publicas una
+actualización, cierra y abre la app para que el SW nuevo tome el control.
 
-### C2. `activate`
-
-Borra los caches cuyo nombre no sea el actual y luego `clients.claim()` para
-tomar el control de las pestañas abiertas.
-
-**Para defender:** el nombre del cache es la versión. Si publicas cambios,
-cambia `v3` por `v4`; al activarse, se borra el cache viejo.
-
-### C3. `fetch`
+### C2. `fetch`
 
 Estrategia **cache-first**:
 
-1. Busca el archivo en el cache.
+1. Busca el archivo en el cache actual.
 2. Si está, lo devuelve (rápido y funciona sin internet).
 3. Si no está, lo pide a la red con `fetch()`.
 
-Solo se atienden peticiones `GET`.
+El nombre del cache es la versión. Si publicas cambios, cambia `v4` por `v5`;
+el SW nuevo guarda los archivos en el cache nuevo y usa ese. El cache viejo
+queda ignorado.
 
 ---
 
@@ -318,7 +310,7 @@ Se oculta el botón porque el evento es de un solo uso. El navegador puede
 volver a ofrecer la instalación más tarde.
 
 **¿Qué pasa si cambio un archivo y no cambio la versión del cache?**
-El SW puede seguir sirviendo el archivo viejo. Hay que cambiar `v3` por `v4`.
+El SW puede seguir sirviendo el archivo viejo. Hay que cambiar `v4` por `v5`.
 
 ---
 
@@ -332,6 +324,8 @@ El SW puede seguir sirviendo el archivo viejo. Hay que cambiar `v3` por `v4`.
    permiso, alternar trasera/frontal y apagar.
 6. **iPhone:** verificar que aparece la guía de instalación y que el video no
    se abre a pantalla completa.
+7. **Si actualizas:** cierra y abre la app para que el SW nuevo tome el
+   control.
 
 ---
 

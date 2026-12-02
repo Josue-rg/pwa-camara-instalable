@@ -1,13 +1,7 @@
 'use strict';
 
-// ============================================================
-// sw.js — C: cache del shell para abrir sin internet
-// ============================================================
+const CACHE = 'pwa-camara-instalable-v4';
 
-// Si cambias archivos, sube la versión (v4, v5...) para renovar el cache.
-const CACHE = 'pwa-camara-instalable-v3';
-
-// C1. Archivos mínimos para abrir la app sin red.
 const ARCHIVOS = [
   './',
   './index.html',
@@ -18,44 +12,19 @@ const ARCHIVOS = [
   './icons/icon-512.png'
 ];
 
-// C1. INSTALL: guarda los archivos y activa el SW de inmediato.
+// Guarda los archivos de la app.
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE)
-      .then(function (cache) {
-        return cache.addAll(ARCHIVOS);
-      })
-      .then(function () {
-        return self.skipWaiting();
-      })
+    caches.open(CACHE).then(function (cache) {
+      return cache.addAll(ARCHIVOS);
+    })
   );
 });
 
-// C2. ACTIVATE: borra caches viejos y toma el control de las pestañas.
-self.addEventListener('activate', function (event) {
-  event.waitUntil(
-    caches.keys()
-      .then(function (nombres) {
-        return Promise.all(nombres.map(function (nombre) {
-          if (nombre !== CACHE) {
-            return caches.delete(nombre);
-          }
-        }));
-      })
-      .then(function () {
-        return self.clients.claim();
-      })
-  );
-});
-
-// C3. FETCH: cache-first. Si no está guardado, va a la red.
+// Cache first: si está guardado, responde desde el cache.
 self.addEventListener('fetch', function (event) {
-  if (event.request.method !== 'GET') {
-    return;
-  }
-
   event.respondWith(
-    caches.match(event.request).then(function (guardada) {
+    caches.match(event.request, { cacheName: CACHE }).then(function (guardada) {
       return guardada || fetch(event.request);
     })
   );

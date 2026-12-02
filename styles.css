@@ -56,20 +56,8 @@ p {
   margin: 8px 0 0;
 }
 
-.etiqueta,
-.subtitulo,
-.texto-suave,
-.pie {
+.texto-suave {
   color: var(--suave);
-}
-
-.etiqueta {
-  margin: 0;
-  font-size: 0.85rem;
-}
-
-.subtitulo {
-  font-size: 0.95rem;
 }
 
 .panel {
@@ -106,10 +94,6 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.visor-contenedor.frontal #visor-camara {
-  transform: scaleX(-1);
 }
 
 .controles,
@@ -173,11 +157,6 @@ p {
 
 .acciones-aviso {
   margin-top: 12px;
-}
-
-.pie {
-  font-size: 0.8rem;
-  text-align: center;
 }
 
 @media (min-width: 540px) {
