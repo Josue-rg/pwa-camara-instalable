@@ -1,11 +1,5 @@
 'use strict';
 
-/* PASO 1 — La página ya cargó.
-   El navegador leyó index.html y ejecuta app.js. Aquí se buscan los
-   elementos, se crea el estado y se preparan las funciones auxiliares.
-   Todavía no se instala ni se enciende nada. */
-
-// Elementos de la página
 const btnInstalar = document.getElementById('btn-instalar');
 const btnPreparar = document.getElementById('btn-preparar-camara');
 const btnAlternar = document.getElementById('btn-alternar-camara');
